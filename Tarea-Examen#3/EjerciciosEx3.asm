@@ -5,11 +5,11 @@ section .bss
 section .data 
 
 section .text 
-    global NotBit32b
+    global _NotBit32b
 
-NotBit32b: push ebx
-mov ebx, [esp+4]    ;mueve lo que hay en la direccion esp+4 a ebx (el dato que ingreso)
-mov ecx, [esp+8]    ;mueve lo que hay en la direccion esp+8 a ecx (el numero de bit a modificar)
+_NotBit32b: push ebx
+mov ebx, [esp+8]    ;mueve lo que hay en la direccion esp+4 a ebx (el dato que ingreso)
+mov ecx, [esp+12]    ;mueve lo que hay en la direccion esp+8 a ecx (el numero de bit a modificar)
 mov edx, 1      ;pasamos el valor de 1 a edx
 shl edx, ecx    ;agregamos 0 por la izquierda la candidad de veces que diga ecx para poner el 1 en el bit que querramos
 xor ebx,edx     ;invertimos edx con ebx para invertir solo el bit que queremos
