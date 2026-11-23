@@ -34,14 +34,14 @@ mov esi, [esp+8]    ;guardamos la cadena en esi
 mov ebx, [esp+12]   ;guardamos la letra en ebx
 repetir: inc ecx 
 mov esi, [esi+ecx]  ;pasamos el elemento de la cadena que este en la posicion esi+ecx a esi
-cmp esi, ecx        ;comparamos si el elemento de la cadena es igual a la letra 
+cmp esi, ebx        ;comparamos si el elemento de la cadena es igual a la letra 
 je esIgual 
-jump verificarFin 
+jmp verificarFin 
 esIgual: inc eax 
-verificarFin: cmp esi[esi+ecx],0 
+verificarFin: cmp esi, 0 
 je finCadena
-jump repetir
-pop esi
+jmp repetir
+finCadena:pop esi
 ret
 
 mov eax,1
