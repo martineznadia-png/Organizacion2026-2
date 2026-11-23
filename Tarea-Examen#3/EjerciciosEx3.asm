@@ -6,7 +6,8 @@ section .data
 
 section .text 
     global _NotBit32b
-    global _XchBits
+    ;global _XchBits
+    global _str_cnt_cht
 
 _NotBit32b: push ebx
 mov ebx, [esp+8]    ;mueve lo que hay en la direccion esp+8 a ebx (el dato que ingreso)
@@ -18,17 +19,30 @@ mov eax,ebx
 pop ebx 
 ret 
 
-_XchgBits: push ebx     ;guardamos ebx en la pila para no modificar el valor original
-mov eax, [esp+8]        ;guardamos el primer dato en eax
-mov ecx, [esp+12]       ;guardamos el primer numero de bit en ecx
-mov edx, [esp+16]       ;se guard el 2do numero de _NotBit32b
-mov ebx, eax            ;guardamos el dato en ebx
-shr 
+;_XchgBits: push ebx     ;guardamos ebx en la pila para no modificar el valor original
+;mov eax, [esp+8]        ;guardamos el primer dato en eax
+;mov ecx, [esp+12]       ;guardamos el primer numero de bit en ecx
+;mov edx, [esp+16]       ;se guard el 2do numero de _NotBit32b
+;mov ebx, eax            ;guardamos el dato en ebx
+;shr 
+;ret
 
-
-
-
-
+str_cnt_chr:push esi
+mov ecx, 0
+mov eax,0
+mov esi, [esp+8]    ;guardamos la cadena en esi 
+mov ebx, [esp+12]   ;guardamos la letra en ebx
+repetir: inc ecx 
+mov esi, [esi+ecx]  ;pasamos el elemento de la cadena que este en la posicion esi+ecx a esi
+cmp esi, ecx        ;comparamos si el elemento de la cadena es igual a la letra 
+je esIgual 
+jump verificarFin 
+esIgual: inc eax 
+verificarFin: cmp esi[esi+ecx],0 
+je finCadena
+jump repetir
+pop esi
+ret
 
 mov eax,1
 int 0x80
