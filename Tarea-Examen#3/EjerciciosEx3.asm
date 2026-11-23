@@ -6,6 +6,7 @@ section .data
 
 section .text 
     global _NotBit32b
+    global _XchBits
 
 _NotBit32b: push ebx
 mov ebx, [esp+8]    ;mueve lo que hay en la direccion esp+8 a ebx (el dato que ingreso)
@@ -17,7 +18,14 @@ mov eax,ebx
 pop ebx 
 ret 
 
-XchgBits: 
+_XchgBits: push ebx     ;guardamos ebx en la pila para no modificar el valor original
+mov eax, [esp+8]        ;guardamos el primer dato en eax
+mov ecx, [esp+12]       ;guardamos el primer numero de bit en ecx
+mov edx, [esp+16]       ;se guard el 2do numero de _NotBit32b
+mov ebx, eax            ;guardamos el dato en ebx
+shr 
+
+
 
 
 
