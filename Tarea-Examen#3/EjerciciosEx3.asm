@@ -6,8 +6,8 @@ section .data
 
 section .text 
     global _NotBit32b
-    global _XchBits
-    global _str_cnt_cht
+    global _XchgBits
+    global _str_cnt_chr
     global _isPrime
     global _shr_s
 
@@ -68,7 +68,7 @@ jmp repetir
 finCadena: pop ebx
 ret
 
-isPrime:push ebx
+_isPrime:push ebx
 mov esi, [esp+8]
 mov eax,esi
 mov ebx,2 
@@ -77,21 +77,21 @@ cmp edx, 0
 je noPrimo 
 mov ecx, eax 
 mov ebx,3 
-repetir: mov eax,esi
+.repetir: mov eax,esi
 xor edx,edx 
 div ebx 
 add ebx,2
 cmp edx,0
 je noPrimo
 cmp ebx, ecx
-jle repetir
+jle .repetir
 mov eax,1
 jmp fin 
 noPrimo: mov eax,0
 fin: pop ebx
 ret
 
-shr_s: mov eax,[esp+4]
+_shr_s: mov eax,[esp+4]
 sar eax,1 
 ret
 
