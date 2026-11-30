@@ -92,7 +92,8 @@ jle .repetir
 mov eax,1
 jmp fin 
 noPrimo: mov eax,0
-fin: pop ebx
+fin: pop esi
+pop ebx
 ret
 
 _shr_s: mov eax,[esp+4]
