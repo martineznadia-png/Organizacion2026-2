@@ -52,8 +52,8 @@ pop ebx
 ret
 
 _str_cnt_chr:push ebx
-mov esi, [esp+12]        ;se pasa una copia del tope de la direccion de la cadena
 push esi
+mov esi, [esp+12]        ;se pasa una copia del tope de la direccion de la cadenapush esi
 mov edx, [esp+16]   ;se mueve una copia del la letra que entro a edx
 mov ecx, 0
 mov eax,0
@@ -71,8 +71,10 @@ pop ebx
 ret
 
 _isPrime:push ebx
-mov esi, [esp+8]
+push esi
+mov esi, [esp+12]
 mov eax,esi
+xor edx,edx
 mov ebx,2 
 div ebx 
 cmp edx, 0 
