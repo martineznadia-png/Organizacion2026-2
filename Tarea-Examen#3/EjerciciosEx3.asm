@@ -6,8 +6,10 @@ section .data
 
 section .text 
     global _NotBit32b
-    ;global _XchBits
+    global _XchBits
     global _str_cnt_cht
+    global _isPrime
+    global _shr_s
 
 _NotBit32b: push ebx
 mov ebx, [esp+8]    ;mueve lo que hay en la direccion esp+8 a ebx (el dato que ingreso)
@@ -19,30 +21,80 @@ mov eax,ebx
 pop ebx 
 ret 
 
-;_XchgBits: push ebx     ;guardamos ebx en la pila para no modificar el valor original
-;mov eax, [esp+8]        ;guardamos el primer dato en eax
-;mov ecx, [esp+12]       ;guardamos el primer numero de bit en ecx
-;mov edx, [esp+16]       ;se guard el 2do numero de _NotBit32b
-;mov ebx, eax            ;guardamos el dato en ebx
-;shr 
-;ret
-
-str_cnt_chr:push esi
-mov ecx, 0
-mov eax,0
-mov esi, [esp+8]    ;guardamos la cadena en esi 
-mov ebx, [esp+12]   ;guardamos la letra en ebx
-repetir: inc ecx 
-mov esi, [esi+ecx]  ;pasamos el elemento de la cadena que este en la posicion esi+ecx a esi
-cmp esi, ebx        ;comparamos si el elemento de la cadena es igual a la letra 
-je esIgual 
-jmp verificarFin 
-esIgual: inc eax 
-verificarFin: cmp esi, 0 
-je finCadena
-jmp repetir
-finCadena:pop esi
+_XchgBits: push ebx     ;guardamos ebx en la pila para no modificar el valor original
+mov eax, [esp+8]        ;guardamos el primer dato en eax
+mov ecx, [esp+12]       ;guardamos el primer numero de bit en ecx
+mov edx, [esp+16]       ;se guard el 2do numero de _NotBit32b
+mov ebx, eax            ;guardamos el dato en ebx
+shr ebx,cl              ;en cl se guarda el numero de bit que queremos asi que se meten 0's esa cantidad de veces para dejar el bit que queremos a la derecha 
+and ebx,1               ;ahora cambiamos todos los bit MENOS el bit que queremos (el que quedo al ultimo a la derecha)
+mov ecx,edx 
+mov edx,eax 
+shr edx,cl
+and edx,1
+push esi                ;como ya usamos los registros principales usamos ahora esi 
+mov esi,1
+shl esi,cl              ;en cl esta el valor del 2do dato asi que metemos esa cantidad de 0's para recorrer el numero 1 a la derecha (metiendo 0's por la izquierda)
+not esi                 ;invierte todos los bits haciendo ina mascara de 1's y dejando el bit que queremos en 0 
+and eax,esi             ;pone en 0 el bit que queremos y por la m ascara de 1's protege los demas bits dejandolos igual 
+mov ecx,[esp+16]        ;volvemos a pasar el valor del primer dato a ecx
+mov esi,1 
+shl esi,cl 
+not esi 
+and eax,esi 
+shl edx,cl              ;en edx se guarda el valor del bit que selecciono el primer dato, en cl se encuentra el numero de bit del primer dato asi que se mueve a la izquierda el bit de edx para posicionarlo donde corresponde 
+or eax,edx              ;asiendo OR pasan todos los 1's dejando el resto de los bits iguales menos el que cambiamos 
+mov ecx,[esp+20]        ;Como push esi movio esp 4 bytes, el segundo dato ahora esta en [esp+20]
+shl ebx,cl 
+or eax,ebx 
+pop esi
+pop ebx
 ret
+
+_str_cnt_chr:push ebx
+mov esi, esp        ;se pasa una copia del tope de la pila a esi
+mov ebx, [esp+8]    ;se mueve una copia del dato que entro a ebx
+mov edx, [esp+12]   ;se mueve una copia del la letra que entro a edx
+mov ecx, 0
+repetir: cmp bx, 0
+je finCadena
+mov bx, [esi+ecx]  ;se mueve una copia del primer caracter de la cadena a bx
+inc ecx
+cmp bx, dx 
+je sumar1 
+jmp repetir
+sumar1: inc ax
+jmp repetir 
+finCadena: pop ebx
+ret
+
+isPrime:push ebx
+mov esi, [esp+8]
+mov eax,esi
+mov ebx,2 
+div ebx 
+cmp edx, 0 
+je noPrimo 
+mov ecx, eax 
+mov ebx,3 
+repetir: mov eax,esi
+xor edx,edx 
+div ebx 
+add ebx,2
+cmp edx,0
+je noPrimo
+cmp ebx, ecx
+jle repetir
+mov eax,1
+jmp fin 
+noPrimo: mov eax,0
+fin: pop ebx
+ret
+
+shr_s: mov eax,[esp+4]
+sar eax,1 
+ret
+
 
 mov eax,1
 int 0x80

@@ -3,7 +3,10 @@
 
 //prototipos
 extern uint32_t NotBit32b (uint32_t dato, uint8_t numbit);
-extern int str_cnt_chr(char* str, char letra);
+extern uint32XchgBits(uint32_t dato, uint8_t numBit1, uint8_t numBit2);
+extern int str_cnt_cht(char* str, char letra);
+extern uint8_t isPrime(uint32_t dato);
+extern int shr_s(int dato);
 
 int main(){
 
@@ -11,13 +14,30 @@ int main(){
     uint32_t dato = 0x00123456;
     uint8_t numBit = 0x06;
     uint32_t resultado = NotBit32b(dato,numBit);
-    printf("El numero resultante al invertir el bit %x es: %x", numBit, resultado);
+    printf("\nEl numero resultante al invertir el bit %x es: %x", numBit, resultado);
 
     //funcion 2
+    uint32_t x= 0x00123456;
+    uint8_t numBit1 = 0x01;
+    uint8_t numBit2 = 0x03;
+    uint32_t x =XchgBits(x, numBit1, numBit2);
+    printf("\nEl numero resultante al intercambiar los bits %x y %x es: %x", numBit1, numBit2, x);
+
+    //funcion 3
     char str[]= "Hola mundo";
-    char letra = "o";
-    int total = str_cnt_chr(str, letra);
-    printf("El total de veces que aparece la letra %d en la cadena %s es: $d", letra, str, total);
+    char letra = 'o';
+    int total = str_cnt_cht(str, letra);
+    printf("\nEl total de veces que aparece la letra %c en la cadena %s es: %d", letra, str, total);
+
+    //funcion 4
+    uint32_t num= 13;
+    uint8_t resulPrimo = isPrime(num);
+    printf("\nEl resultado es: %d 1 Es primo / 0 No es primo", resulPrimo);
+
+    //funcion 5 
+    int a = -126;
+    int b= shr_s(a);
+    printf("\nEl resultado del corrimiento a %d es: %d",a, b);
 
 return 0;
 }
