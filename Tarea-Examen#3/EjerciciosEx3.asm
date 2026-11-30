@@ -54,7 +54,6 @@ ret
 _str_cnt_chr:push ebx
 mov esi, [esp+12]        ;se pasa una copia del tope de la direccion de la cadena
 push esi
-mov ebx, [esp+12]    ;se mueve una copia del dato que entro a ebx
 mov edx, [esp+16]   ;se mueve una copia del la letra que entro a edx
 mov ecx, 0
 mov eax,0
