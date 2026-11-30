@@ -21,7 +21,7 @@ int main(){
     uint8_t numBit1 = 0x01;
     uint8_t numBit2 = 0x03;
     uint32_t x2 =XchgBits(x, numBit1, numBit2);
-    printf("\nEl numero resultante al intercambiar los bits %x y %x es: %x", numBit1, numBit2, x);
+    printf("\nEl numero resultante al intercambiar los bits %x y %x es: %x", numBit1, numBit2, x2);
 
     //funcion 3
     char str[]= "Hola mundo";
