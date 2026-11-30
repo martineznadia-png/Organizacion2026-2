@@ -12,7 +12,7 @@ int main(){
 
     //funcion 1
     uint32_t dato = 0x00123456;
-    uint8_t numBit = 0x06;
+    uint8_t numBit = 0x01;
     uint32_t resultado = NotBit32b(dato,numBit);
     printf("\nEl numero resultante al invertir el bit %x es: %x", numBit, resultado);
 

@@ -52,20 +52,23 @@ pop ebx
 ret
 
 _str_cnt_chr:push ebx
-mov esi, esp        ;se pasa una copia del tope de la pila a esi
-mov ebx, [esp+8]    ;se mueve una copia del dato que entro a ebx
-mov edx, [esp+12]   ;se mueve una copia del la letra que entro a edx
+mov esi, [esp+12]        ;se pasa una copia del tope de la direccion de la cadena
+push esi
+mov ebx, [esp+12]    ;se mueve una copia del dato que entro a ebx
+mov edx, [esp+16]   ;se mueve una copia del la letra que entro a edx
 mov ecx, 0
-repetir: cmp bx, 0
+mov eax,0
+repetir: mov bl, [esi+ecx]  ;se mueve una copia del primer caracter de la cadena a bx
+cmp bl,0 
 je finCadena
-mov bx, [esi+ecx]  ;se mueve una copia del primer caracter de la cadena a bx
 inc ecx
-cmp bx, dx 
+cmp bl, dl 
 je sumar1 
 jmp repetir
-sumar1: inc ax
+sumar1: inc eax
 jmp repetir 
-finCadena: pop ebx
+finCadena: pop esi
+pop ebx
 ret
 
 _isPrime:push ebx
