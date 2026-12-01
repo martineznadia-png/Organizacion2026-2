@@ -1,8 +1,8 @@
 ;********** procedimientos de pc_linux.o *******************************
 	extern clrscr			
 	extern gotoxy
-	extern puts
-	extern putchar
+	extern puts		;imprime una cadena
+	extern putchar	;imprime un caracter
 	extern getch
 	extern getche
 
